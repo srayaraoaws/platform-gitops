@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+
+metadata:
+  name: platform-bootstrap
+  namespace: argocd
+
+spec:
+
+  description: Platform bootstrap resources
+
+  sourceRepos:
+    - https://github.com/srayaraoaws/platform-gitops
+
+  destinations:
+    - namespace: "*"
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
