@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-c
+  labels:
+    managed-by: argocd
+    owner: platform
+    environment: stage
