@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../base
+patches:
+  - target:
+      kind: Namespace
+      name: placeholder
+    patch: |
+      - op: replace
+        path: /metadata/name
+        value: nms-pt-team-a-prod
+labels:
+  - pairs:
+      environment: prod
+      team: team-a
