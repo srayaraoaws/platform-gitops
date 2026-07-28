@@ -1,0 +1,19 @@
+kind: Application
+metadata:
+  name: deployments
+  namespace: argocd
+spec:
+  project: platform-bootstrap
+  source:
+    repoURL: https://github.com/srayaraoaws/platform-gitops
+    targetRevision: main
+    path: deployments
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
